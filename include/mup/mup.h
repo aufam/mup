@@ -383,7 +383,7 @@ namespace mup {
 
     template <std::ranges::input_range R, typename F>
         requires std::convertible_to<std::invoke_result_t<F, std::ranges::range_reference_t<R>>, std::string>
-    std::string each(R &&rng, F &&fn) {
+    std::string each(R &&rng, F fn) {
         std::string res;
 
         bool first = true;
