@@ -230,11 +230,11 @@ namespace mup {
                     } else if constexpr (std::is_same_v<T, RuntimeAttr>) {
                         attributes.push_back(std::move(values.attr));
                     } else if constexpr (std::is_same_v<T, bool>) {
-                        attributes.push_back(values ? "true" : "false");
+                        children.push_back(values ? "true" : "false");
                     } else if constexpr (std::convertible_to<T, std::string>) {
-                        attributes.push_back(std::move(values));
+                        children.push_back(std::move(values));
                     } else {
-                        attributes.push_back(std::to_string(values));
+                        children.push_back(std::to_string(values));
                     }
                 }(),
                 ...);
