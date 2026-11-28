@@ -158,6 +158,9 @@ namespace mup::html {
     using time = Element<true, "time", attr...>;
 
     template <Attr... attr>
+    using time_ = Element<true, "time", attr...>;
+
+    template <Attr... attr>
     using code = Element<true, "code", attr...>;
 
     template <Attr... attr>
@@ -219,6 +222,9 @@ namespace mup::html {
 
     template <Attr... attr>
     using select = Element<true, "select", attr...>;
+
+    template <Attr... attr>
+    using select_ = Element<true, "select", attr...>;
 
     template <Attr... attr>
     using datalist = Element<true, "datalist", attr...>;
