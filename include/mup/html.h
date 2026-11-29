@@ -674,6 +674,191 @@ namespace mup::html {
     inline constexpr Attr novalidate_     = "novalidate";
     inline constexpr Attr accept_charset  = "accept-charset";
     inline constexpr Attr accept_charset_ = "accept-charset";
+
+
+    // Data attributes
+
+    // General
+    inline constexpr Attr data_label     = "data-label";
+    inline constexpr Attr data_value     = "data-value";
+    inline constexpr Attr data_id        = "data-id";
+    inline constexpr Attr data_name      = "data-name";
+    inline constexpr Attr data_type      = "data-type";
+    inline constexpr Attr data_role      = "data-role";
+    inline constexpr Attr data_key       = "data-key";
+    inline constexpr Attr data_index     = "data-index";
+    inline constexpr Attr data_ref       = "data-ref";
+    inline constexpr Attr data_for       = "data-for";
+    inline constexpr Attr data_field     = "data-field";
+    inline constexpr Attr data_property  = "data-property";
+    inline constexpr Attr data_attribute = "data-attribute";
+    inline constexpr Attr data_class     = "data-class";
+
+    // State
+    inline constexpr Attr data_state     = "data-state";
+    inline constexpr Attr data_status    = "data-status";
+    inline constexpr Attr data_active    = "data-active";
+    inline constexpr Attr data_disabled  = "data-disabled";
+    inline constexpr Attr data_enabled   = "data-enabled";
+    inline constexpr Attr data_selected  = "data-selected";
+    inline constexpr Attr data_checked   = "data-checked";
+    inline constexpr Attr data_expanded  = "data-expanded";
+    inline constexpr Attr data_collapsed = "data-collapsed";
+    inline constexpr Attr data_open      = "data-open";
+    inline constexpr Attr data_closed    = "data-closed";
+    inline constexpr Attr data_visible   = "data-visible";
+    inline constexpr Attr data_hidden    = "data-hidden";
+    inline constexpr Attr data_loading   = "data-loading";
+    inline constexpr Attr data_valid     = "data-valid";
+    inline constexpr Attr data_invalid   = "data-invalid";
+    inline constexpr Attr data_required  = "data-required";
+    inline constexpr Attr data_readonly  = "data-readonly";
+    inline constexpr Attr data_dirty     = "data-dirty";
+    inline constexpr Attr data_touched   = "data-touched";
+
+    // Actions and interactions
+    inline constexpr Attr data_action         = "data-action";
+    inline constexpr Attr data_trigger        = "data-trigger";
+    inline constexpr Attr data_event          = "data-event";
+    inline constexpr Attr data_event_type     = "data-event-type";
+    inline constexpr Attr data_toggle         = "data-toggle";
+    inline constexpr Attr data_command        = "data-command";
+    inline constexpr Attr data_handler        = "data-handler";
+    inline constexpr Attr data_callback       = "data-callback";
+    inline constexpr Attr data_target         = "data-target";
+    inline constexpr Attr data_targets        = "data-targets";
+    inline constexpr Attr data_controller     = "data-controller";
+    inline constexpr Attr data_controller_for = "data-controller-for";
+    inline constexpr Attr data_action_target  = "data-action-target";
+
+    // Navigation and routing
+    inline constexpr Attr data_href        = "data-href";
+    inline constexpr Attr data_url         = "data-url";
+    inline constexpr Attr data_route       = "data-route";
+    inline constexpr Attr data_path        = "data-path";
+    inline constexpr Attr data_redirect    = "data-redirect";
+    inline constexpr Attr data_navigation  = "data-navigation";
+    inline constexpr Attr data_destination = "data-destination";
+    inline constexpr Attr data_method      = "data-method";
+
+    // Form and input
+    inline constexpr Attr data_form          = "data-form";
+    inline constexpr Attr data_form_id       = "data-form-id";
+    inline constexpr Attr data_input         = "data-input";
+    inline constexpr Attr data_input_type    = "data-input-type";
+    inline constexpr Attr data_field_name    = "data-field-name";
+    inline constexpr Attr data_field_type    = "data-field-type";
+    inline constexpr Attr data_validation    = "data-validation";
+    inline constexpr Attr data_validate      = "data-validate";
+    inline constexpr Attr data_error         = "data-error";
+    inline constexpr Attr data_error_message = "data-error-message";
+    inline constexpr Attr data_placeholder   = "data-placeholder";
+    inline constexpr Attr data_mask          = "data-mask";
+    inline constexpr Attr data_pattern       = "data-pattern";
+    inline constexpr Attr data_min           = "data-min";
+    inline constexpr Attr data_max           = "data-max";
+    inline constexpr Attr data_minlength     = "data-minlength";
+    inline constexpr Attr data_maxlength     = "data-maxlength";
+
+    // UI components
+    inline constexpr Attr data_component    = "data-component";
+    inline constexpr Attr data_component_id = "data-component-id";
+    inline constexpr Attr data_instance     = "data-instance";
+    inline constexpr Attr data_variant      = "data-variant";
+    inline constexpr Attr data_size         = "data-size";
+    inline constexpr Attr data_theme        = "data-theme";
+    inline constexpr Attr data_color        = "data-color";
+    inline constexpr Attr data_placement    = "data-placement";
+    inline constexpr Attr data_position     = "data-position";
+    inline constexpr Attr data_orientation  = "data-orientation";
+    inline constexpr Attr data_direction    = "data-direction";
+    inline constexpr Attr data_animation    = "data-animation";
+    inline constexpr Attr data_transition   = "data-transition";
+    inline constexpr Attr data_duration     = "data-duration";
+    inline constexpr Attr data_delay        = "data-delay";
+
+    // Dialogs, menus, and overlays
+    inline constexpr Attr data_dialog    = "data-dialog";
+    inline constexpr Attr data_modal     = "data-modal";
+    inline constexpr Attr data_popover   = "data-popover";
+    inline constexpr Attr data_tooltip   = "data-tooltip";
+    inline constexpr Attr data_dropdown  = "data-dropdown";
+    inline constexpr Attr data_menu      = "data-menu";
+    inline constexpr Attr data_menu_item = "data-menu-item";
+    inline constexpr Attr data_overlay   = "data-overlay";
+    inline constexpr Attr data_backdrop  = "data-backdrop";
+    inline constexpr Attr data_dismiss   = "data-dismiss";
+    inline constexpr Attr data_close     = "data-close";
+
+    // Lists and collections
+    inline constexpr Attr data_list       = "data-list";
+    inline constexpr Attr data_item       = "data-item";
+    inline constexpr Attr data_item_id    = "data-item-id";
+    inline constexpr Attr data_collection = "data-collection";
+    inline constexpr Attr data_sort       = "data-sort";
+    inline constexpr Attr data_order      = "data-order";
+    inline constexpr Attr data_filter     = "data-filter";
+    inline constexpr Attr data_group      = "data-group";
+    inline constexpr Attr data_parent     = "data-parent";
+    inline constexpr Attr data_children   = "data-children";
+
+    // Loading and asynchronous operations
+    inline constexpr Attr data_async         = "data-async";
+    inline constexpr Attr data_lazy          = "data-lazy";
+    inline constexpr Attr data_loading_state = "data-loading-state";
+    inline constexpr Attr data_loaded        = "data-loaded";
+    inline constexpr Attr data_pending       = "data-pending";
+    inline constexpr Attr data_error_state   = "data-error-state";
+    inline constexpr Attr data_success       = "data-success";
+    inline constexpr Attr data_endpoint      = "data-endpoint";
+    inline constexpr Attr data_fetch         = "data-fetch";
+    inline constexpr Attr data_poll          = "data-poll";
+    inline constexpr Attr data_swap          = "data-swap";
+    inline constexpr Attr data_boost         = "data-boost";
+    inline constexpr Attr data_ext           = "data-ext";
+
+    // Testing and automation
+    inline constexpr Attr data_test    = "data-test";
+    inline constexpr Attr data_testid  = "data-testid";
+    inline constexpr Attr data_test_id = "data-test-id";
+    inline constexpr Attr data_cy      = "data-cy";
+    inline constexpr Attr data_qa      = "data-qa";
+    inline constexpr Attr data_e2e     = "data-e2e";
+
+    // Analytics and tracking
+    inline constexpr Attr data_tracking    = "data-tracking";
+    inline constexpr Attr data_track       = "data-track";
+    inline constexpr Attr data_analytics   = "data-analytics";
+    inline constexpr Attr data_category    = "data-category";
+    inline constexpr Attr data_action_name = "data-action-name";
+    inline constexpr Attr data_event_name  = "data-event-name";
+    inline constexpr Attr data_context     = "data-context";
+
+    // Accessibility-related application metadata
+    inline constexpr Attr data_aria          = "data-aria";
+    inline constexpr Attr data_accessibility = "data-accessibility";
+    inline constexpr Attr data_description   = "data-description";
+    inline constexpr Attr data_announcement  = "data-announcement";
+
+    // Internationalization
+    inline constexpr Attr data_locale      = "data-locale";
+    inline constexpr Attr data_language    = "data-language";
+    inline constexpr Attr data_timezone    = "data-timezone";
+    inline constexpr Attr data_translation = "data-translation";
+    inline constexpr Attr data_i18n        = "data-i18n";
+
+    // Miscellaneous
+    inline constexpr Attr data_config     = "data-config";
+    inline constexpr Attr data_options    = "data-options";
+    inline constexpr Attr data_metadata   = "data-metadata";
+    inline constexpr Attr data_version    = "data-version";
+    inline constexpr Attr data_timestamp  = "data-timestamp";
+    inline constexpr Attr data_created_at = "data-created-at";
+    inline constexpr Attr data_updated_at = "data-updated-at";
+    inline constexpr Attr data_source     = "data-source";
+    inline constexpr Attr data_origin     = "data-origin";
+    inline constexpr Attr data_debug      = "data-debug";
+    inline constexpr Attr data_log        = "data-log";
 } // namespace mup::html
 
 #endif
