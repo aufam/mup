@@ -66,12 +66,22 @@ namespace mup {
             return (*this, ..., attributes);
         }
 
+        template <size_t M>
+        constexpr Attr<N + M> operator()(const char (&s)[M]) const;
+
+        template <size_t M>
+        constexpr Attr<N + M> operator()(const Attr<M> &other) const;
+
 
         template <size_t M>
         constexpr Attr<N + M + 2> operator=(const char (&s)[M]) const;
 
         template <typename T>
         RuntimeAttr operator=(T v) const
+            requires std::convertible_to<T, std::string> || std::is_arithmetic_v<T>;
+
+        template <typename T>
+        RuntimeAttr operator=(std::optional<T> v) const
             requires std::convertible_to<T, std::string> || std::is_arithmetic_v<T>;
 
 
@@ -85,6 +95,45 @@ namespace mup {
     };
 
     /*
+     * operator()
+     */
+
+    template <size_t N>
+    template <size_t M>
+    inline constexpr Attr<N + M> Attr<N>::operator()(const char (&s)[M]) const {
+        Attr<N + M> res;
+
+        size_t i = 0;
+        for (std::string_view sv = str(); i < sv.size(); ++i)
+            res.value[i] = sv[i];
+
+        res.value[i++] = ':';
+
+        for (size_t j = 0; j < M - 1; ++j)
+            res.value[i++] = s[j];
+
+        return res;
+    }
+
+    template <size_t N>
+    template <size_t M>
+    inline constexpr Attr<N + M> Attr<N>::operator()(const Attr<M> &other) const {
+        Attr<N + M> res;
+
+        size_t i = 0;
+        for (std::string_view sv = str(); i < sv.size(); ++i)
+            res.value[i] = sv[i];
+
+        res.value[i++] = ':';
+
+        size_t j = 0;
+        for (std::string_view sv = other.str(); j < sv.size(); ++j)
+            res.value[i++] = sv[j];
+
+        return res;
+    }
+
+    /*
      * operator=
      */
 
@@ -94,8 +143,8 @@ namespace mup {
         Attr<N + M + 2> res;
 
         size_t i = 0;
-        for (; i < N - 1; ++i)
-            res.value[i] = value[i];
+        for (std::string_view sv = str(); i < sv.size(); ++i)
+            res.value[i] = sv[i];
 
         res.value[i++] = '=';
         res.value[i++] = '\"';
@@ -121,6 +170,16 @@ namespace mup {
         } else {
             return {s + "=\"" + std::to_string(v) + "\""};
         }
+    }
+
+    template <size_t N>
+    template <typename T>
+    inline RuntimeAttr Attr<N>::operator=(std::optional<T> v) const
+        requires std::convertible_to<T, std::string> || std::is_arithmetic_v<T>
+    {
+        if (!v.has_value())
+            return {};
+        return operator=(*v);
     }
 
 
@@ -175,6 +234,13 @@ namespace mup {
 
     template <size_t N>
     inline RuntimeAttr Attr<N>::operator,(const RuntimeAttr &other) const {
+        const auto str = this->str();
+        if (str.empty())
+            return other;
+
+        if (other.attr.empty())
+            return {std::string(str)};
+
         return {std::string(str()) + " " + other.attr};
     }
 
@@ -184,12 +250,18 @@ namespace mup {
         if (str.empty())
             return *this;
 
+        if (attr.empty())
+            return {std::string(str)};
+
         return {attr + " " + std::string(str)};
     }
 
     inline RuntimeAttr RuntimeAttr::operator,(const RuntimeAttr &other) const {
         if (other.attr.empty())
             return *this;
+
+        if (attr.empty())
+            return other;
 
         return {attr + " " + other.attr};
     }
@@ -438,6 +510,9 @@ namespace mup {
         Element<false, "input"> el2{RuntimeAttr{"hidden"}};
         Element<false, "input"> el3{RuntimeAttr{"hidden"}, RuntimeAttr{"disabled"}};
     }
+
+    static_assert(!std::convertible_to<RuntimeAttr, std::string>);
+    static_assert(!std::convertible_to<Attr<5>, std::string>);
 } // namespace mup
 
 #endif
