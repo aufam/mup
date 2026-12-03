@@ -195,11 +195,11 @@ namespace mup {
     inline RuntimeAttr Attr<N>::operator=(std::vector<T> v) const
         requires std::convertible_to<T, std::string>
     {
-        if (v.empty())
-            return operator=("");
-
         std::string total;
-        bool        first = true;
+        if (v.empty())
+            return operator=(total);
+
+        bool first = true;
         for (auto &value : v) {
             if (!first)
                 total += " ";
