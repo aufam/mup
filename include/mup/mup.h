@@ -84,6 +84,14 @@ namespace mup {
         RuntimeAttr operator=(std::optional<T> v) const
             requires std::convertible_to<T, std::string> || std::is_arithmetic_v<T>;
 
+        template <typename T>
+        RuntimeAttr operator=(std::vector<T> v) const
+            requires std::convertible_to<T, std::string>;
+
+        template <typename... Ts>
+        RuntimeAttr operator=(std::tuple<Ts...> v) const
+            requires(std::convertible_to<Ts, std::string> && ...);
+
 
         template <size_t M>
         constexpr Attr<N + M> operator,(const Attr<M> &other) const;
@@ -180,6 +188,47 @@ namespace mup {
         if (!v.has_value())
             return {};
         return operator=(*v);
+    }
+
+    template <size_t N>
+    template <typename T>
+    inline RuntimeAttr Attr<N>::operator=(std::vector<T> v) const
+        requires std::convertible_to<T, std::string>
+    {
+        if (v.empty())
+            return operator=("");
+
+        std::string total;
+        bool        first = true;
+        for (auto &value : v) {
+            if (!first)
+                total += " ";
+            total += std::string(std::move(value));
+            first = false;
+        }
+
+        return operator=(std::move(total));
+    }
+
+    template <size_t N>
+    template <typename... Ts>
+    inline RuntimeAttr Attr<N>::operator=(std::tuple<Ts...> v) const
+        requires(std::convertible_to<Ts, std::string> && ...)
+    {
+        std::string total;
+        bool        first = true;
+
+        std::apply(
+            [&](auto value) {
+                if (!first)
+                    total += " ";
+                total += std::string(std::move(value));
+                first = false;
+            },
+            std::move(v)
+        );
+
+        return operator=(std::move(total));
     }
 
 
