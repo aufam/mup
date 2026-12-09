@@ -290,7 +290,7 @@ namespace mup {
         if (other.attr.empty())
             return {std::string(str)};
 
-        return {std::string(str()) + " " + other.attr};
+        return {std::string(str) + " " + other.attr};
     }
 
     template <size_t N>
